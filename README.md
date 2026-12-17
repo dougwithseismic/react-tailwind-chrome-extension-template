@@ -1,41 +1,46 @@
 # React + Tailwind Chrome Extension Template
 
-> **Updated 2026** — Fully modernized with React 19, Tailwind CSS v4, Vite 6, TypeScript 5.9, and pnpm.
+Build a Manifest V3 extension with a React 19 popup and a Tailwind CSS v4 overlay. The build automatically bundles each `src/content-scripts/<name>/index.tsx` and registers it in the manifest.
 
-A minimal, production-ready Chrome Extension (Manifest V3) template. Drop a folder, get a content script — zero config.
+![The sample popup opens above a local test page. The Close button dismisses the injected overlay, which returns when the page reloads.](docs/extension-demo.gif)
+
+*The demo uses Chromium captures of the popup and overlay on a local test page, with an illustrated browser frame.*
+
+## Try it in Chrome
+
+[Use this template](https://github.com/dougwithseismic/react-tailwind-chrome-extension-template/generate) to start your own repository, or clone the example with Git. You'll need Node.js and pnpm.
+
+```bash
+git clone https://github.com/dougwithseismic/react-tailwind-chrome-extension-template.git my-extension
+cd my-extension
+pnpm install
+pnpm build
+```
+
+1. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `dist` folder inside your project.
+2. Open or refresh a regular web page, such as [example.com](https://example.com/). Click **Close** to dismiss the overlay. Refresh the page to bring it back.
+3. Open Chrome's **Extensions** menu and select **chrome-extension-template** to see the popup.
+
+## Make it yours
+
+- **Popup** — Edit `src/scripts/popup/Popup.tsx`. For a popup-only extension, remove the sample `src/content-scripts/` folder and rebuild.
+- **Overlay** — Edit `src/content-scripts/main/App.tsx`. The sample matches `<all_urls>` by default. To limit it to specific sites, change `matches` in `src/content-scripts/main/config.json` before building.
+- **Extension details** — Set `name`, `description` and `version` in `package.json`. For more control, edit `src/manifest.ts`.
+
+## Development
+
+Run `pnpm dev` to watch the popup, options page, install page, service worker and content scripts. After a rebuild, reload the extension in `chrome://extensions` and refresh any pages running your content scripts.
+
+Run `pnpm build` for a production build in `dist/`.
 
 ## Stack
 
-- **React 19** — latest with the `react-jsx` transform (no `import React` needed)
+- **React 19** — uses the `react-jsx` transform (no `import React` needed)
 - **Tailwind CSS v4** — CSS-first config via `@theme`, Vite plugin
 - **Vite 6** — fast builds, watch mode for dev
 - **TypeScript 5.9** — strict mode, bundler resolution
 - **pnpm** — fast, disk-efficient package manager
 - **Manifest V3** — auto-generated from `src/manifest.ts`
-
-## Setup
-
-```bash
-pnpm install
-```
-
-Edit `package.json` to set your extension's `name`, `description`, and `version`. These feed into the generated `manifest.json`. For more control, edit `src/manifest.ts`.
-
-## Development
-
-```bash
-pnpm dev
-```
-
-Runs both Vite configs in watch mode — the main build (popup, options, onInstalled, service worker) and the content script build. Changes rebuild automatically.
-
-## Building
-
-```bash
-pnpm build
-```
-
-Outputs to `dist/`. Load it in Chrome: `chrome://extensions` → Developer mode → **Load unpacked** → select the `dist` folder.
 
 ## Project Structure
 
@@ -47,7 +52,7 @@ src/
 │       ├── App.tsx         # Your components
 │       └── config.json     # { "matches": ["<all_urls>"] }
 ├── scripts/
-│   ├── onInstalled/       # Shown on first install
+│   ├── onInstalled/       # Sample welcome page
 │   ├── options/           # Extension options page
 │   ├── popup/             # Browser action popup
 │   └── service-worker/    # Background service worker
@@ -81,7 +86,7 @@ For the **service worker**, go to `chrome://extensions` → click **"Inspect vie
 
 Content scripts are auto-discovered from `src/content-scripts/`. Each subfolder with an `index.tsx` becomes a content script — no config files to edit, no build scripts to update.
 
-For a popup-only extension, remove `src/content-scripts/` and rebuild. Restart `pnpm dev` after adding or removing a script folder.
+Restart `pnpm dev` after adding or removing a script folder.
 
 ### Add a new content script
 
