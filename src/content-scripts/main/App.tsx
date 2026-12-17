@@ -15,7 +15,7 @@ const App = () => {
     return (
         <div className="fixed bottom-0 right-0 p-4">
             <div className="inline-flex items-center justify-center h-16 rounded-full">
-                <div className="inline-flex items-center justify-end p-2 rounded-full bg-gradient-to-r from-fuchsia-700 to-blue-400">
+                <div className="inline-flex items-center justify-end p-2 rounded-full bg-fuchsia-700 bg-linear-to-r from-fuchsia-700 from-0% to-blue-700 to-100%">
                     <div className="inline-flex flex-col self-stretch justify-center gap-2 px-4">
                         <div className="font-normal leading-tight tracking-wider text-white text-base">
                             Content script overlay — React 19 + Tailwind v4
