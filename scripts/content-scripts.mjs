@@ -15,7 +15,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 const contentDir = resolve(root, 'src/content-scripts')
 
-const entries = readdirSync(contentDir, { withFileTypes: true })
+const folders = existsSync(contentDir) ? readdirSync(contentDir, { withFileTypes: true }) : []
+const entries = folders
     .filter(d => d.isDirectory() && existsSync(resolve(contentDir, d.name, 'index.tsx')))
     .map(d => d.name)
 
@@ -30,11 +31,20 @@ if (watch) {
     // In watch mode, spawn all builds concurrently
     const children = entries.map(name => {
         console.log(`[watch] content-script: ${name}`)
-        return spawn('npx', ['vite', 'build', '--watch', '--config', 'vite.config.content.ts'], {
+        const args = [
+            'vite',
+            'build',
+            '--watch',
+            '--sourcemap',
+            'inline',
+            '--config',
+            'vite.config.content.ts'
+        ]
+        return spawn('npx', args, {
             stdio: 'inherit',
             cwd: root,
             env: { ...process.env, CONTENT_SCRIPT_NAME: name },
-            shell: true,
+            shell: true
         })
     })
 
@@ -47,7 +57,7 @@ if (watch) {
         execSync('npx vite build --config vite.config.content.ts', {
             stdio: 'inherit',
             cwd: root,
-            env: { ...process.env, CONTENT_SCRIPT_NAME: name },
+            env: { ...process.env, CONTENT_SCRIPT_NAME: name }
         })
     }
 }

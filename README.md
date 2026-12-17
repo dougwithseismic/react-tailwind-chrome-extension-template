@@ -69,8 +69,8 @@ To disable it for production, remove the `commands` block from `src/manifest.ts`
 
 Content scripts are bundled as IIFE builds. To debug your source `.tsx` files:
 
-1. Sourcemaps are enabled in dev by default (`sourcemap: 'inline'` in `vite.config.content.ts`).
-2. Run `pnpm dev` to build with inline sourcemaps.
+1. Run `pnpm dev` to build with inline sourcemaps.
+2. Load or reload `dist/` in `chrome://extensions`, then refresh the page you want to debug.
 3. Open DevTools (`F12`) on any page where the content script runs.
 4. **Sources** → **Page** → find the source map tree for your content script. Your original `.tsx` files appear there with full breakpoint support.
 5. Or just add `debugger` statements directly in your code.
@@ -80,6 +80,8 @@ For the **service worker**, go to `chrome://extensions` → click **"Inspect vie
 ## Content Scripts (Auto-Discovery)
 
 Content scripts are auto-discovered from `src/content-scripts/`. Each subfolder with an `index.tsx` becomes a content script — no config files to edit, no build scripts to update.
+
+For a popup-only extension, remove `src/content-scripts/` and rebuild. Restart `pnpm dev` after adding or removing a script folder.
 
 ### Add a new content script
 
